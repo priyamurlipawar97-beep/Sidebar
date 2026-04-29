@@ -1,0 +1,223 @@
+<div class="sidebar">
+
+    <div class="logo-details mt-4">
+        <div class="img_wrapper">
+            <img class="logo-lg" height="34px"
+                 src="{{ get_system_logo_favicon($system_light_logo,'light') }}" />
+
+            <img class="logo-sm" height="34px"
+                 src="{{ get_system_logo_favicon($system_fav_icon,'favicon') }}" />
+        </div>
+    </div>
+
+    <div class="closeIcon">
+        <span><i class="fas fa-close"></i></span>
+    </div>
+
+    <ul class="nav-links">
+
+        <!-- Dashboard -->
+        <li class="nav-links-li">
+            <div class="iocn-link">
+                <a href="{{ route('admin.dashboard') }}">
+                    <div class="sidebar_icon">
+                        <i class="fa-solid fa-house-user"></i>
+                    </div>
+                    <span class="link_name">{{ get_phrase('Dashboard') }}</span>
+                </a>
+            </div>
+        </li>
+
+        <!-- User -->
+        <li class="nav-links-li {{ in_array($currentRoute, ['admin.users','admin.user.add']) ? 'showMenu' : '' }}">
+            <div class="iocn-link">
+                <a href="#">
+                    <div class="sidebar_icon"><i class="fa-solid fa-users"></i></div>
+                    <span class="link_name">{{ get_phrase('User') }}</span>
+                </a>
+            </div>
+
+            <ul class="sub-menu">
+                <li>
+                    <a class="{{ $currentRoute == 'admin.users' ? 'Active' : '' }}"
+                       href="{{ route('admin.users') }}">
+                        {{ get_phrase('Users') }}
+                    </a>
+                </li>
+
+                <li>
+                    <a class="{{ $currentRoute == 'admin.user.add' ? 'Active' : '' }}"
+                       href="{{ route('admin.user.add') }}">
+                        {{ get_phrase('Create User') }}
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <!-- Marketplace -->
+        <li class="nav-links-li {{ in_array($currentRoute, ['admin.product','admin.product.create']) ? 'showMenu' : '' }}">
+            <div class="iocn-link">
+                <a href="#">
+                    <div class="sidebar_icon"><i class="fa-solid fa-store"></i></div>
+                    <span class="link_name">{{ get_phrase('Marketplace') }}</span>
+                </a>
+            </div>
+
+            <ul class="sub-menu">
+                <li>
+                    <a class="{{ $currentRoute == 'admin.product' ? 'Active' : '' }}"
+                       href="{{ route('admin.product') }}">
+                        {{ get_phrase('All Products') }}
+                    </a>
+                </li>
+
+                <li>
+                    <a class="{{ $currentRoute == 'admin.product.create' ? 'Active' : '' }}"
+                       href="{{ route('admin.product.create') }}">
+                        {{ get_phrase('Add Product') }}
+                    </a>
+                </li>
+
+                <li>
+                    <a class="{{ $currentRoute == 'admin.view.product.category' ? 'Active' : '' }}"
+                       href="{{ route('admin.view.product.category') }}">
+                        {{ get_phrase('Product Category') }}
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <!-- Blog -->
+        <li class="nav-links-li {{ in_array($currentRoute, ['admin.blog','admin.blog.create']) ? 'showMenu' : '' }}">
+            <div class="iocn-link">
+                <a href="#">
+                    <div class="sidebar_icon"><i class="fa-solid fa-blog"></i></div>
+                    <span class="link_name">{{ get_phrase('Blog') }}</span>
+                </a>
+            </div>
+
+            <ul class="sub-menu">
+                <li>
+                    <a class="{{ $currentRoute == 'admin.blog' ? 'Active' : '' }}"
+                       href="{{ route('admin.blog') }}">
+                        {{ get_phrase('All Blogs') }}
+                    </a>
+                </li>
+
+                <li>
+                    <a class="{{ $currentRoute == 'admin.blog.create' ? 'Active' : '' }}"
+                       href="{{ route('admin.blog.create') }}">
+                        {{ get_phrase('Create Blog') }}
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <!-- Events -->
+        <li class="nav-links-li {{ in_array($currentRoute, ['admin.view.event','admin.upcoming.event']) ? 'showMenu' : '' }}">
+            <div class="iocn-link">
+                <a href="#">
+                    <div class="sidebar_icon"><i class="fa-solid fa-calendar"></i></div>
+                    <span class="link_name">{{ get_phrase('Events') }}</span>
+                </a>
+            </div>
+
+            <ul class="sub-menu">
+                <li>
+                    <a class="{{ $currentRoute == 'admin.view.event' ? 'Active' : '' }}"
+                       href="{{ route('admin.view.event') }}">
+                        {{ get_phrase('All Events') }}
+                    </a>
+                </li>
+
+                <li>
+                    <a class="{{ $currentRoute == 'admin.upcoming.event' ? 'Active' : '' }}"
+                       href="{{ route('admin.upcoming.event') }}">
+                        {{ get_phrase('Upcoming Events') }}
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <!-- Groups -->
+        <li class="nav-links-li {{ in_array($currentRoute, ['admin.group','admin.group.create']) ? 'showMenu' : '' }}">
+            <div class="iocn-link">
+                <a href="#">
+                    <div class="sidebar_icon"><i class="fa-solid fa-users"></i></div>
+                    <span class="link_name">{{ get_phrase('Groups') }}</span>
+                </a>
+            </div>
+
+            <ul class="sub-menu">
+                <li>
+                    <a class="{{ $currentRoute == 'admin.group' ? 'Active' : '' }}"
+                       href="{{ route('admin.group') }}">
+                        {{ get_phrase('All Groups') }}
+                    </a>
+                </li>
+
+                <li>
+                    <a class="{{ $currentRoute == 'admin.group.create' ? 'Active' : '' }}"
+                       href="{{ route('admin.group.create') }}">
+                        {{ get_phrase('Create Group') }}
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <!-- Services -->
+        <li class="nav-links-li {{ in_array($currentRoute, ['admin.services.index','admin.services.create']) ? 'showMenu' : '' }}">
+            <div class="iocn-link">
+                <a href="#">
+                    <div class="sidebar_icon"><i class="fa-solid fa-wrench"></i></div>
+                    <span class="link_name">{{ get_phrase('Services') }}</span>
+                </a>
+            </div>
+
+            <ul class="sub-menu">
+                <li>
+                    <a class="{{ $currentRoute == 'admin.services.index' ? 'Active' : '' }}"
+                       href="{{ route('admin.services.index') }}">
+                        {{ get_phrase('All Services') }}
+                    </a>
+                </li>
+
+                <li>
+                    <a class="{{ $currentRoute == 'admin.services.create' ? 'Active' : '' }}"
+                       href="{{ route('admin.services.create') }}">
+                        {{ get_phrase('Add Service') }}
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+        <!-- Settings -->
+        <li class="nav-links-li {{ in_array($currentRoute, ['admin.system.settings.view','admin.settings.payment']) ? 'showMenu' : '' }}">
+            <div class="iocn-link">
+                <a href="#">
+                    <div class="sidebar_icon"><i class="fa-solid fa-gear"></i></div>
+                    <span class="link_name">{{ get_phrase('Settings') }}</span>
+                </a>
+            </div>
+
+            <ul class="sub-menu">
+                <li>
+                    <a class="{{ $currentRoute == 'admin.system.settings.view' ? 'Active' : '' }}"
+                       href="{{ route('admin.system.settings.view') }}">
+                        {{ get_phrase('System Settings') }}
+                    </a>
+                </li>
+
+                <li>
+                    <a class="{{ $currentRoute == 'admin.settings.payment' ? 'Active' : '' }}"
+                       href="{{ route('admin.settings.payment') }}">
+                        {{ get_phrase('Payment Settings') }}
+                    </a>
+                </li>
+            </ul>
+        </li>
+
+    </ul>
+
+</div>
+
